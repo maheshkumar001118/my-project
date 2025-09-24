@@ -1,0 +1,48 @@
+This Node.js code creates a simple REST API using the Express.js framework to manage a collection of card objects stored in memory. It defines four main endpoints that correspond to CRUD operations.
+
+⚙️ Server Setup and Middleware
+Express Initialization: The code imports the Express library and creates an instance of the application, app. It also defines the port the server will run on (3000).
+
+JSON Middleware: app.use(express.json()); is a middleware that automatically parses incoming request bodies with a Content-Type of application/json. This makes it easy to access JSON data sent from the client via req.body.
+
+🗄️ In-Memory Data
+cards array: An array of JavaScript objects is used as a temporary, in-memory database. Each object represents a card with id, suit, and value properties. This data is non-persistent and will be lost when the server restarts.
+
+🌐 API Endpoints
+The code implements four distinct API routes, covering the fundamental operations of a RESTful service:
+
+GET /cards: This route handles reading all resources. It responds with the entire cards array as a JSON object, allowing a client to retrieve the full list of cards.
+
+GET /cards/:id: This route handles reading a single resource. The :id is a URL parameter. The code:
+
+Parses the id to an integer.
+
+Uses the find() array method to locate the card with a matching id.
+
+Responds with the found card object if it exists.
+
+If no card is found, it sends a 404 Not Found status code with a descriptive error message.
+
+POST /cards: This route handles creating a new resource. The code:
+
+Extracts suit and value from the req.body (made possible by the JSON middleware).
+
+Validates that both properties are present, returning a 400 Bad Request if either is missing.
+
+Creates a new card object with a unique id (incrementing based on the array's length).
+
+Adds the new card to the cards array.
+
+Responds with a 201 Created status code and the new card object.
+
+DELETE /cards/:id: This route handles deleting a resource. The code:
+
+Parses the id from the URL parameter.
+
+Uses the findIndex() array method to find the index of the card to be deleted.
+
+If the card is found, it uses splice() to remove the card from the array.
+
+Responds with a confirmation message.
+
+If the card is not found, it returns a 404 Not Found status.

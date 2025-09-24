@@ -1,0 +1,52 @@
+Code Description
+readline Module: The readline module is imported to create a command-line interface, allowing the program to read input from the user and write output to the console.
+
+rl Interface: An instance of the readline interface, named rl, is created. It's configured to use process.stdin for input and process.stdout for output, enabling interactive prompts.
+
+employees Array: A global array named employees stores a list of employee objects. Each object has two properties: name and id. This array serves as the in-memory database for the system.
+
+showMenu() Function:
+
+This is the main function that displays the Employee Management System menu with four options: Add, List, Remove, and Exit.
+
+It uses rl.question to prompt the user for their choice.
+
+A switch statement handles the user's input, calling the appropriate function (addEmployee, listEmployees, removeEmployee) based on the choice.
+
+If the user chooses '4', the program prints "Exiting..." and closes the readline interface using rl.close().
+
+For invalid choices, it displays an error message and calls itself again to show the menu.
+
+addEmployee() Function:
+
+Prompts the user to enter the employee's name and ID.
+
+Uses nested rl.question calls to collect both pieces of information.
+
+Creates a new employee object { name, id } and adds it to the employees array using push().
+
+Confirms the addition with a message and then calls showMenu() to return to the main menu.
+
+listEmployees() Function:
+
+Prints a "Employee List:" heading.
+
+Checks if the employees array is empty. If it is, it prints "No employees found."
+
+If there are employees, it uses forEach to iterate through the array and print the name and ID of each employee.
+
+Calls showMenu() to display the menu again.
+
+removeEmployee() Function:
+
+Prompts the user to enter the ID of the employee they want to remove.
+
+Uses findIndex to locate the index of the employee object with a matching ID. findIndex returns -1 if the employee is not found.
+
+If the employee is found (index !== -1), it uses splice(index, 1) to remove the employee object from the array. It also prints a success message.
+
+If the employee is not found, it prints an error message.
+
+Calls showMenu() to return to the main menu.
+
+Initial Call: The program starts by calling showMenu() to display the main menu and initiate the interactive loop.
